@@ -53,7 +53,7 @@
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     .tnum { font-variant-numeric: tabular-nums; }
 
-    /* ===== MODE RINGAN (HP ENTENG) ===== */
+    /* ===== MODE RINGAN (HP ENTENG / ANTI-LAG) ===== */
     body.mode-ringan *,
     body.mode-ringan *::before,
     body.mode-ringan *::after {
@@ -61,6 +61,7 @@
       animation: none !important;
     }
     body.mode-ringan .topbar {
+      position: static !important;
       backdrop-filter: none !important;
       background: #ffffff !important;
     }
@@ -69,8 +70,21 @@
     body.mode-ringan .login-card,
     body.mode-ringan .item-card,
     body.mode-ringan .modal-card,
-    body.mode-ringan .a4-sheet {
+    body.mode-ringan .a4-sheet,
+    body.mode-ringan .input:focus,
+    body.mode-ringan .select:focus,
+    body.mode-ringan .textarea:focus,
+    body.mode-ringan .seg button.active,
+    body.mode-ringan .toast {
       box-shadow: none !important;
+    }
+    body.mode-ringan .backdrop:not(.open) {
+      visibility: hidden !important;
+    }
+    @media (max-width: 959px) {
+      body.mode-ringan .sidebar:not(.open) {
+        visibility: hidden !important;
+      }
     }
     body.mode-ringan .icon-btn.spinning svg,
     body.mode-ringan .spinner {
@@ -79,7 +93,7 @@
 
     /* ===== LOGIN ===== */
     .login-wrap {
-      min-height: 100dvh;
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -122,7 +136,7 @@
     }
 
     /* ===== LAYOUT ===== */
-    .app-shell { display: flex; min-height: 100dvh; }
+    .app-shell { display: flex; min-height: 100vh; }
     .backdrop {
       position: fixed;
       inset: 0;
@@ -235,7 +249,7 @@
       top: 0;
       z-index: 30;
       height: var(--header-h);
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 0 12px;
@@ -789,7 +803,7 @@
         <button id="btn-login" type="submit" class="btn btn-primary btn-block" style="margin-top:14px;">Masuk</button>
       </form>
 
-      <div class="login-meta">Raka Galoh Setyawan &amp; Efendi · v2.2</div>
+      <div class="login-meta">Raka Galoh Setyawan &amp; Efendi · v2.3</div>
     </div>
   </section>
 
@@ -808,7 +822,7 @@
           </div>
           <div>
             <div class="sb-title">Piutang &amp; Reimburse</div>
-            <span class="sb-ver">v2.2 · Jakarta Selatan</span>
+            <span class="sb-ver">v2.3 · Jakarta Selatan</span>
           </div>
         </div>
         <button type="button" id="btn-close-sb" class="icon-btn" style="width:32px;height:32px;" aria-label="Tutup menu">
@@ -1224,7 +1238,7 @@
             <div class="card-head">
               <div>
                 <h2 class="card-title">Mode Tampilan</h2>
-                <p class="card-desc">Pilih Mode Ringan jika HP terasa berat atau patah-patah. Tersimpan otomatis di perangkat ini.</p>
+                <p class="card-desc">Mode Ringan mematikan blur, bayangan, header melayang, dan menurunkan resolusi kanvas TTD agar enteng di HP.</p>
               </div>
             </div>
             <div class="seg" style="max-width:340px;">
@@ -1399,38 +1413,6 @@
       var confirmResolve = null;
 
       function $(id) { return document.getElementById(id); }
-
-      /* ===== UI MODE (BIASA / RINGAN) ===== */
-      function applyUiMode(mode, showNotice) {
-        state.uiMode = mode === 'ringan' ? 'ringan' : 'biasa';
-        localStorage.setItem(UI_MODE_KEY, state.uiMode);
-        document.body.classList.toggle('mode-ringan', state.uiMode === 'ringan');
-
-        var pill = $('btn-ui-mode');
-        if (pill) {
-          pill.textContent = state.uiMode === 'ringan' ? 'Mode Ringan' : 'Mode Biasa';
-          pill.classList.toggle('light', state.uiMode === 'ringan');
-        }
-        var bBiasa = $('btn-set-mode-biasa');
-        var bRingan = $('btn-set-mode-ringan');
-        if (bBiasa) bBiasa.classList.toggle('active', state.uiMode === 'biasa');
-        if (bRingan) bRingan.classList.toggle('active', state.uiMode === 'ringan');
-
-        if (showNotice) {
-          toast(
-            state.uiMode === 'ringan'
-              ? 'Mode Ringan aktif — animasi dan blur dimatikan.'
-              : 'Mode Biasa aktif.',
-            'success'
-          );
-        }
-      }
-
-      $('btn-ui-mode').addEventListener('click', function () {
-        applyUiMode(state.uiMode === 'ringan' ? 'biasa' : 'ringan', true);
-      });
-      $('btn-set-mode-biasa').addEventListener('click', function () { applyUiMode('biasa', true); });
-      $('btn-set-mode-ringan').addEventListener('click', function () { applyUiMode('ringan', true); });
 
       function getJakartaToday() {
         try {
@@ -1616,7 +1598,7 @@
         }
       }
 
-      /* ===== SIGNATURE PAD FACTORY ===== */
+      /* ===== SIGNATURE PAD FACTORY (OPTIMIZED O(1) INCREMENTAL DRAWING) ===== */
       function createSigPad(canvas, onChange) {
         var ctx = canvas.getContext('2d');
         var strokes = [];
@@ -1624,6 +1606,14 @@
         var baseImg = null;
         var cssW = 0;
         var cssH = 0;
+        var curDpr = 0;
+
+        function applyCtxStyle() {
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 2.2;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+        }
 
         function redraw() {
           if (!cssW || !cssH) return;
@@ -1634,10 +1624,7 @@
             var dh = baseImg.height * scale;
             ctx.drawImage(baseImg, (cssW - dw) / 2, (cssH - dh) / 2, dw, dh);
           }
-          ctx.strokeStyle = '#0f172a';
-          ctx.lineWidth = 2.2;
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
+          applyCtxStyle();
           strokes.forEach(function (st) {
             if (!st.length) return;
             ctx.beginPath();
@@ -1653,15 +1640,19 @@
           });
         }
 
-        function resize() {
+        function resize(force) {
           var rect = canvas.getBoundingClientRect();
           if (rect.width < 10 || rect.height < 10) return;
-          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          var dpr = state.uiMode === 'ringan' ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+          /* Abaikan resize yang cuma ubah tinggi layar (saat keyboard naik/turun) */
+          if (!force && cssW > 0 && Math.abs(rect.width - cssW) < 2 && curDpr === dpr) return;
           cssW = rect.width;
           cssH = rect.height;
+          curDpr = dpr;
           canvas.width = Math.round(cssW * dpr);
           canvas.height = Math.round(cssH * dpr);
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          applyCtxStyle();
           redraw();
         }
 
@@ -1675,19 +1666,30 @@
         canvas.addEventListener('pointerdown', function (e) {
           if (e.button !== 0 && e.pointerType === 'mouse') return;
           e.preventDefault();
-          if (!cssW) resize();
+          if (!cssW) resize(true);
           try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
-          activeStroke = [pointFromEvent(e)];
+          var pt = pointFromEvent(e);
+          activeStroke = [pt];
           strokes.push(activeStroke);
-          redraw();
+          applyCtxStyle();
+          ctx.beginPath();
+          ctx.moveTo(pt.x * cssW, pt.y * cssH);
+          ctx.lineTo(pt.x * cssW + 0.4, pt.y * cssH + 0.4);
+          ctx.stroke();
           if (onChange) onChange(true);
         });
 
         canvas.addEventListener('pointermove', function (e) {
           if (!activeStroke) return;
           e.preventDefault();
-          activeStroke.push(pointFromEvent(e));
-          redraw();
+          var prev = activeStroke[activeStroke.length - 1];
+          var pt = pointFromEvent(e);
+          if (Math.abs((pt.x - prev.x) * cssW) < 0.8 && Math.abs((pt.y - prev.y) * cssH) < 0.8) return;
+          activeStroke.push(pt);
+          ctx.beginPath();
+          ctx.moveTo(prev.x * cssW, prev.y * cssH);
+          ctx.lineTo(pt.x * cssW, pt.y * cssH);
+          ctx.stroke();
         });
 
         function finishStroke(e) {
@@ -1796,15 +1798,59 @@
       var defPadRaka = createSigPad($('canvas-def-raka'));
       var defPadEfendi = createSigPad($('canvas-def-efendi'));
 
+      var resizeTimer = null;
       window.addEventListener('resize', function () {
-        if (state.currentView === 'tambah-pinjaman') {
-          sigPad1.resize();
-          sigPad2.resize();
-        } else if (state.currentView === 'pengaturan') {
-          defPadRaka.resize();
-          defPadEfendi.resize();
-        }
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          if (state.currentView === 'tambah-pinjaman') {
+            sigPad1.resize(false);
+            sigPad2.resize(false);
+          } else if (state.currentView === 'pengaturan') {
+            defPadRaka.resize(false);
+            defPadEfendi.resize(false);
+          }
+        }, 150);
       });
+
+      /* ===== UI MODE (BIASA / RINGAN) ===== */
+      function applyUiMode(mode, showNotice) {
+        state.uiMode = mode === 'ringan' ? 'ringan' : 'biasa';
+        localStorage.setItem(UI_MODE_KEY, state.uiMode);
+        document.body.classList.toggle('mode-ringan', state.uiMode === 'ringan');
+
+        var pill = $('btn-ui-mode');
+        if (pill) {
+          pill.textContent = state.uiMode === 'ringan' ? 'Mode Ringan' : 'Mode Biasa';
+          pill.classList.toggle('light', state.uiMode === 'ringan');
+        }
+        var bBiasa = $('btn-set-mode-biasa');
+        var bRingan = $('btn-set-mode-ringan');
+        if (bBiasa) bBiasa.classList.toggle('active', state.uiMode === 'biasa');
+        if (bRingan) bRingan.classList.toggle('active', state.uiMode === 'ringan');
+
+        if (state.currentView === 'tambah-pinjaman') {
+          sigPad1.resize(false);
+          sigPad2.resize(false);
+        } else if (state.currentView === 'pengaturan') {
+          defPadRaka.resize(false);
+          defPadEfendi.resize(false);
+        }
+
+        if (showNotice) {
+          toast(
+            state.uiMode === 'ringan'
+              ? 'Mode Ringan aktif — animasi, blur, dan header melayang dimatikan.'
+              : 'Mode Biasa aktif.',
+            'success'
+          );
+        }
+      }
+
+      $('btn-ui-mode').addEventListener('click', function () {
+        applyUiMode(state.uiMode === 'ringan' ? 'biasa' : 'ringan', true);
+      });
+      $('btn-set-mode-biasa').addEventListener('click', function () { applyUiMode('biasa', true); });
+      $('btn-set-mode-ringan').addEventListener('click', function () { applyUiMode('ringan', true); });
 
       /* ===== PREVIEW PDF BUILDER (IDENTIK DENGAN TEMPLATE BARU KODE.GS) ===== */
       function buildPreviewSheetHtml(item, sig1, sig2) {
@@ -1974,8 +2020,8 @@
           if (!$('pnj-tgl-pinjam').value) $('pnj-tgl-pinjam').value = state.today;
           if (!$('pnj-jatuh-tempo').value) $('pnj-jatuh-tempo').value = addDaysStr(state.today, 7);
           requestAnimationFrame(function () {
-            sigPad1.resize();
-            sigPad2.resize();
+            sigPad1.resize(false);
+            sigPad2.resize(false);
             syncLenderSigUi();
           });
         } else if (view === 'preview-pdf') {
@@ -1987,8 +2033,8 @@
         } else if (view === 'pengaturan') {
           renderSettings();
           requestAnimationFrame(function () {
-            defPadRaka.resize();
-            defPadEfendi.resize();
+            defPadRaka.resize(false);
+            defPadEfendi.resize(false);
           });
         }
       }
@@ -2416,7 +2462,8 @@
 
       $('pnj-nominal').addEventListener('input', function (e) {
         var digits = parseDigits(e.target.value);
-        e.target.value = digits ? formatRupiah(digits) : '';
+        var formatted = digits ? formatRupiah(digits) : '';
+        if (e.target.value !== formatted) e.target.value = formatted;
         var n = Number(digits || 0);
         var tbEl = $('pnj-terbilang');
         if (n > 0) {
@@ -2435,7 +2482,8 @@
       });
 
       $('pnj-nik').addEventListener('input', function (e) {
-        e.target.value = parseDigits(e.target.value).slice(0, 16);
+        var clean = parseDigits(e.target.value).slice(0, 16);
+        if (e.target.value !== clean) e.target.value = clean;
       });
 
       $('btn-sig1-default').addEventListener('click', function () {
@@ -2527,7 +2575,8 @@
       /* ===== REIMBURSE FORM & PHOTO COMPRESSION ===== */
       $('rmb-nominal').addEventListener('input', function (e) {
         var digits = parseDigits(e.target.value);
-        e.target.value = digits ? formatRupiah(digits) : '';
+        var formatted = digits ? formatRupiah(digits) : '';
+        if (e.target.value !== formatted) e.target.value = formatted;
       });
 
       function clearStruk() {
