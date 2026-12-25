@@ -53,6 +53,30 @@
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     .tnum { font-variant-numeric: tabular-nums; }
 
+    /* ===== MODE RINGAN (HP ENTENG) ===== */
+    body.mode-ringan *,
+    body.mode-ringan *::before,
+    body.mode-ringan *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+    body.mode-ringan .topbar {
+      backdrop-filter: none !important;
+      background: #ffffff !important;
+    }
+    body.mode-ringan .card,
+    body.mode-ringan .stat-card,
+    body.mode-ringan .login-card,
+    body.mode-ringan .item-card,
+    body.mode-ringan .modal-card,
+    body.mode-ringan .a4-sheet {
+      box-shadow: none !important;
+    }
+    body.mode-ringan .icon-btn.spinning svg,
+    body.mode-ringan .spinner {
+      animation: spin 0.85s linear infinite !important;
+    }
+
     /* ===== LOGIN ===== */
     .login-wrap {
       min-height: 100dvh;
@@ -87,11 +111,7 @@
       font-weight: 700;
       letter-spacing: -0.02em;
     }
-    .login-sub {
-      margin: 0 0 22px;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
+    .login-sub { margin: 0 0 22px; font-size: 13px; color: var(--text-muted); }
     .login-meta {
       margin-top: 18px;
       padding-top: 14px;
@@ -161,7 +181,14 @@
     }
     .sb-ver { font-size: 11px; color: var(--text-soft); display: block; line-height: 1.1; }
 
-    .sb-nav { flex: 1; padding: 12px 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+    .sb-nav {
+      flex: 1;
+      padding: 12px 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
     .nav-label {
       font-size: 11px;
       font-weight: 600;
@@ -199,22 +226,10 @@
     }
     .nav-btn.active .nav-badge { background: rgba(255, 255, 255, 0.2); color: #fff; }
 
-    .sb-foot {
-      padding: 10px;
-      border-top: 1px solid var(--border);
-    }
-    .sb-foot-note {
-      font-size: 11.5px;
-      color: var(--text-soft);
-      padding: 6px 10px 2px;
-    }
+    .sb-foot { padding: 10px; border-top: 1px solid var(--border); }
+    .sb-foot-note { font-size: 11.5px; color: var(--text-soft); padding: 6px 10px 2px; }
 
-    .main-area {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
+    .main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
     .topbar {
       position: sticky;
       top: 0;
@@ -223,24 +238,42 @@
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 0 14px;
+      padding: 0 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
-    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .topbar-title {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 700;
       letter-spacing: -0.015em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .mode-pill {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .mode-pill.light {
+      background: var(--amber-bg);
+      border-color: var(--amber-bd);
+      color: var(--amber);
+    }
     .icon-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--surface);
@@ -252,7 +285,7 @@
       transition: background 0.15s;
     }
     .icon-btn:hover { background: var(--surface-soft); }
-    .icon-btn svg { width: 18px; height: 18px; }
+    .icon-btn svg { width: 17px; height: 17px; }
     .icon-btn.spinning svg { animation: spin 0.75s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -445,12 +478,7 @@
       white-space: nowrap;
     }
     .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .search-box {
-      position: relative;
-      flex: 1;
-      max-width: 280px;
-      min-width: 180px;
-    }
+    .search-box { position: relative; flex: 1; max-width: 280px; min-width: 180px; }
     .search-box .input { min-height: 36px; font-size: 14px; padding: 6px 10px; }
 
     /* ===== LIST ITEMS ===== */
@@ -464,12 +492,7 @@
       flex-direction: column;
       gap: 10px;
     }
-    .item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
+    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .item-title { font-size: 14.5px; font-weight: 700; margin: 0; line-height: 1.3; }
     .item-id { font-size: 11.5px; color: var(--text-soft); margin-top: 2px; }
     .item-amount { font-size: 15.5px; font-weight: 700; white-space: nowrap; text-align: right; }
@@ -575,6 +598,50 @@
     }
     .check-row input { width: 16px; height: 16px; accent-color: var(--accent); }
 
+    /* ===== A4 PDF PREVIEW SHEET ===== */
+    .a4-stage {
+      display: flex;
+      justify-content: center;
+      padding: 8px 0 4px;
+    }
+    .a4-sheet {
+      width: 100%;
+      max-width: 794px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: clamp(18px, 4.5vw, 48px) clamp(16px, 5vw, 54px);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      font-family: Georgia, "Times New Roman", serif;
+      color: #111827;
+      font-size: clamp(11.5px, 2.5vw, 13.5px);
+      line-height: 1.48;
+    }
+    .a4-title {
+      text-align: center;
+      font-size: 1.22em;
+      font-weight: 700;
+      text-decoration: underline;
+      letter-spacing: 0.25px;
+      margin: 0 0 1.25em;
+    }
+    .a4-sheet p { margin: 0 0 0.72em; text-align: justify; }
+    .a4-party-title { font-weight: 700; margin: 0.65em 0 0.25em; }
+    .a4-info-tbl { width: 100%; border-collapse: collapse; margin: 0 0 0.45em 10px; font-size: 0.96em; }
+    .a4-info-tbl td { padding: 1.5px 0; vertical-align: top; }
+    .a4-info-tbl .lbl { width: 100px; }
+    .a4-info-tbl .sep { width: 14px; }
+    .a4-clauses { width: 100%; border-collapse: collapse; margin: 0.45em 0 0.8em; }
+    .a4-clauses td { padding: 2px 0 5px; vertical-align: top; text-align: justify; }
+    .a4-clauses .num { width: 20px; font-weight: 700; }
+    .a4-sig-block { margin-top: 1.3em; break-inside: avoid; page-break-inside: avoid; }
+    .a4-sig-date { text-align: right; margin-bottom: 0.9em; font-size: 0.96em; }
+    .a4-sig-tbl { width: 100%; border-collapse: collapse; break-inside: avoid; page-break-inside: avoid; }
+    .a4-sig-tbl td { width: 50%; text-align: center; vertical-align: top; padding: 0 8px; }
+    .a4-sig-img-wrap { height: 56px; display: flex; align-items: center; justify-content: center; }
+    .a4-sig-img-wrap img { max-height: 52px; max-width: 150px; display: block; }
+    .a4-sig-name { font-weight: 700; text-decoration: underline; margin-top: 4px; }
+
     /* ===== UPLOAD ===== */
     .upload-box {
       border: 1px dashed var(--border-strong);
@@ -583,19 +650,8 @@
       padding: 14px;
       text-align: center;
     }
-    .upload-preview {
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-    .upload-preview img {
-      max-height: 200px;
-      max-width: 100%;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
+    .upload-preview { margin-top: 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .upload-preview img { max-height: 200px; max-width: 100%; border-radius: 8px; border: 1px solid var(--border); }
 
     /* ===== REMINDER PREVIEW ===== */
     .preview-pre {
@@ -682,6 +738,23 @@
       animation: spin 0.7s linear infinite;
       display: inline-block;
     }
+
+    /* ===== PRINT A4 1 HALAMAN ===== */
+    #print-area { display: none; }
+    @media print {
+      @page { size: A4 portrait; margin: 13mm 16mm; }
+      html, body { background: #ffffff !important; }
+      body > *:not(#print-area) { display: none !important; }
+      #print-area { display: block !important; }
+      #print-area .a4-sheet {
+        max-width: none !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        font-size: 10.2pt !important;
+        line-height: 1.42 !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -716,7 +789,7 @@
         <button id="btn-login" type="submit" class="btn btn-primary btn-block" style="margin-top:14px;">Masuk</button>
       </form>
 
-      <div class="login-meta">Raka Galoh Setyawan &amp; Efendi · v2.1</div>
+      <div class="login-meta">Raka Galoh Setyawan &amp; Efendi · v2.2</div>
     </div>
   </section>
 
@@ -735,7 +808,7 @@
           </div>
           <div>
             <div class="sb-title">Piutang &amp; Reimburse</div>
-            <span class="sb-ver">v2.1 · Jakarta Selatan</span>
+            <span class="sb-ver">v2.2 · Jakarta Selatan</span>
           </div>
         </div>
         <button type="button" id="btn-close-sb" class="icon-btn" style="width:32px;height:32px;" aria-label="Tutup menu">
@@ -753,6 +826,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
           Pinjaman Keluar
           <span id="nav-count-pnj" class="nav-badge">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="preview-pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Preview PDF
         </button>
         <button type="button" class="nav-btn" data-view="reimburse">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l3-2 2.5 2 2.5-2 2.5 2 2.5-2 3 2V2l-3 2-2.5-2-2.5 2-2.5-2-2.5 2Z"/><path d="M8 9h8"/><path d="M8 13h6"/></svg>
@@ -788,9 +865,12 @@
           </button>
           <div id="topbar-title" class="topbar-title">Ringkasan</div>
         </div>
-        <button type="button" id="btn-refresh" class="icon-btn" title="Muat ulang data" aria-label="Muat ulang data">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-        </button>
+        <div class="topbar-right">
+          <button type="button" id="btn-ui-mode" class="mode-pill" title="Ganti Mode Biasa / Mode Ringan">Mode Biasa</button>
+          <button type="button" id="btn-refresh" class="icon-btn" title="Muat ulang data" aria-label="Muat ulang data">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+        </div>
       </header>
 
       <main class="content">
@@ -884,7 +964,7 @@
             <div class="card-head">
               <div>
                 <h2 class="card-title">Buat Pinjaman &amp; Surat Perjanjian</h2>
-                <p class="card-desc">PDF 1 halaman bersih dibuat otomatis lalu dikirim ke Telegram Grup Berdua.</p>
+                <p class="card-desc">PDF 1 halaman bersih tanpa nomor arsip &amp; tanpa footer, dikirim ke Grup Berdua.</p>
               </div>
               <button type="button" class="btn btn-outline btn-sm" data-goto="pinjaman">Kembali</button>
             </div>
@@ -986,10 +1066,38 @@
               </div>
 
               <div class="actions-row" style="margin-top:18px;">
-                <button id="btn-submit-pinjaman" type="submit" class="btn btn-primary" style="flex:1;min-width:200px;">Simpan &amp; Kirim PDF ke Grup</button>
+                <button id="btn-submit-pinjaman" type="submit" class="btn btn-primary" style="flex:1;min-width:190px;">Simpan &amp; Kirim PDF ke Grup</button>
+                <button type="button" id="btn-preview-draft" class="btn btn-outline">Preview PDF</button>
                 <button type="button" class="btn btn-outline" data-goto="pinjaman">Batal</button>
               </div>
             </form>
+          </div>
+        </section>
+
+        <!-- VIEW: PREVIEW PDF -->
+        <section id="view-preview-pdf" class="view hidden">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Preview Surat Perjanjian (A4 1 Halaman)</h2>
+                <p class="card-desc">Tampilan bersih sesuai format PDF terbaru: tanpa Nomor Arsip dan tanpa tulisan di bawah TTD.</p>
+              </div>
+              <div class="actions-row">
+                <button type="button" id="btn-prev-print" class="btn btn-primary btn-sm">Cetak / Simpan PDF</button>
+                <button type="button" id="btn-prev-back" class="btn btn-outline btn-sm">Kembali</button>
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom:10px;">
+              <label for="prev-source-select">Sumber Data Preview</label>
+              <select id="prev-source-select" class="select" style="font-size:14px;min-height:38px;"></select>
+            </div>
+
+            <div id="prev-note" class="notice hidden" style="margin-bottom:12px;"></div>
+
+            <div class="a4-stage">
+              <div id="prev-sheet-host" style="width:100%;display:flex;justify-content:center;"></div>
+            </div>
           </div>
         </section>
 
@@ -1112,6 +1220,19 @@
 
         <!-- VIEW: PENGATURAN -->
         <section id="view-pengaturan" class="view hidden">
+          <div class="card" style="margin-bottom:14px;">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Mode Tampilan</h2>
+                <p class="card-desc">Pilih Mode Ringan jika HP terasa berat atau patah-patah. Tersimpan otomatis di perangkat ini.</p>
+              </div>
+            </div>
+            <div class="seg" style="max-width:340px;">
+              <button type="button" id="btn-set-mode-biasa" class="active">Mode Biasa</button>
+              <button type="button" id="btn-set-mode-ringan">Mode Ringan</button>
+            </div>
+          </div>
+
           <div class="form-grid cols-2">
             <div class="card">
               <div class="card-head">
@@ -1218,18 +1339,25 @@
   <!-- ===== TOAST ===== -->
   <div id="toast-wrap" class="toast-wrap" aria-live="polite"></div>
 
+  <!-- ===== PRINT AREA (ONLY VISIBLE WHEN PRINTING) ===== -->
+  <div id="print-area"></div>
+
   <script>
     (function () {
       'use strict';
 
       var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwD_bDKxbIiF7dYUXe1Gu9yNeJFARZpAD-FZIIL_DhKTA2JEOHS6XsTD4w8J-5awpdoAA/exec';
       var TOKEN_KEY = 'cpr_session_token_v2';
+      var UI_MODE_KEY = 'cpr_ui_mode_v2';
+      var DAYS_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
       var MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      var MONTHS_LONG = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
       var VIEW_TITLES = {
         dashboard: 'Ringkasan',
         pinjaman: 'Pinjaman Keluar',
         'tambah-pinjaman': 'Pinjaman Baru',
+        'preview-pdf': 'Preview PDF',
         reimburse: 'Reimburse Kantor',
         'tambah-reimburse': 'Catat Reimburse',
         pengingat: 'Pengingat Jatuh Tempo',
@@ -1238,6 +1366,7 @@
 
       var state = {
         token: localStorage.getItem(TOKEN_KEY) || '',
+        uiMode: localStorage.getItem(UI_MODE_KEY) === 'ringan' ? 'ringan' : 'biasa',
         today: getJakartaToday(),
         defaultCity: 'Jakarta Selatan',
         courtName: 'Pengadilan Negeri Jakarta Selatan',
@@ -1251,6 +1380,8 @@
         pinjaman: [],
         reimburse: [],
         currentView: 'dashboard',
+        previewBackView: 'pinjaman',
+        previewSource: 'draft',
         pnjFilter: 'Belum Lunas',
         pnjLenderFilter: 'all',
         pnjSearch: '',
@@ -1268,6 +1399,38 @@
       var confirmResolve = null;
 
       function $(id) { return document.getElementById(id); }
+
+      /* ===== UI MODE (BIASA / RINGAN) ===== */
+      function applyUiMode(mode, showNotice) {
+        state.uiMode = mode === 'ringan' ? 'ringan' : 'biasa';
+        localStorage.setItem(UI_MODE_KEY, state.uiMode);
+        document.body.classList.toggle('mode-ringan', state.uiMode === 'ringan');
+
+        var pill = $('btn-ui-mode');
+        if (pill) {
+          pill.textContent = state.uiMode === 'ringan' ? 'Mode Ringan' : 'Mode Biasa';
+          pill.classList.toggle('light', state.uiMode === 'ringan');
+        }
+        var bBiasa = $('btn-set-mode-biasa');
+        var bRingan = $('btn-set-mode-ringan');
+        if (bBiasa) bBiasa.classList.toggle('active', state.uiMode === 'biasa');
+        if (bRingan) bRingan.classList.toggle('active', state.uiMode === 'ringan');
+
+        if (showNotice) {
+          toast(
+            state.uiMode === 'ringan'
+              ? 'Mode Ringan aktif — animasi dan blur dimatikan.'
+              : 'Mode Biasa aktif.',
+            'success'
+          );
+        }
+      }
+
+      $('btn-ui-mode').addEventListener('click', function () {
+        applyUiMode(state.uiMode === 'ringan' ? 'biasa' : 'ringan', true);
+      });
+      $('btn-set-mode-biasa').addEventListener('click', function () { applyUiMode('biasa', true); });
+      $('btn-set-mode-ringan').addEventListener('click', function () { applyUiMode('ringan', true); });
 
       function getJakartaToday() {
         try {
@@ -1292,14 +1455,24 @@
         return String(num).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
       }
 
-      function parseDigits(str) {
-        return String(str || '').replace(/\D/g, '');
-      }
+      function parseDigits(str) { return String(str || '').replace(/\D/g, ''); }
 
       function formatDateShort(dateStr) {
         if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || ''))) return '-';
         var p = dateStr.split('-').map(Number);
         return p[2] + ' ' + MONTHS_SHORT[p[1] - 1] + ' ' + p[0];
+      }
+
+      function formatDateIndo(dateStr) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || ''))) return '-';
+        var p = dateStr.split('-').map(Number);
+        return p[2] + ' ' + MONTHS_LONG[p[1] - 1] + ' ' + p[0];
+      }
+
+      function getDayNameId(dateStr) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || ''))) return '-';
+        var p = dateStr.split('-').map(Number);
+        return DAYS_ID[new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay()];
       }
 
       function diffDaysUtc(targetStr, baseStr) {
@@ -1327,7 +1500,7 @@
 
       function terbilang(n) {
         var num = Math.floor(Math.abs(Number(n || 0)));
-        if (num === 0) return '';
+        if (num === 0) return 'Nol Rupiah';
         var satuan = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh', 'sebelas'];
         function run(x) {
           if (x < 12) return satuan[x];
@@ -1353,8 +1526,8 @@
         $('toast-wrap').appendChild(el);
         setTimeout(function () {
           el.style.opacity = '0';
-          el.style.transition = 'opacity 0.25s';
-          setTimeout(function () { el.remove(); }, 260);
+          if (state.uiMode !== 'ringan') el.style.transition = 'opacity 0.25s';
+          setTimeout(function () { el.remove(); }, state.uiMode === 'ringan' ? 60 : 260);
         }, type === 'error' ? 4500 : 3200);
       }
 
@@ -1633,6 +1806,141 @@
         }
       });
 
+      /* ===== PREVIEW PDF BUILDER (IDENTIK DENGAN TEMPLATE BARU KODE.GS) ===== */
+      function buildPreviewSheetHtml(item, sig1, sig2) {
+        var lenderName = lenderFull(item.pihakPertama);
+        var hariPinjam = getDayNameId(item.tglPinjam);
+        var tglPinjamIndo = formatDateIndo(item.tglPinjam);
+        var hariJT = getDayNameId(item.jatuhTempo);
+        var tglJTIndo = formatDateIndo(item.jatuhTempo);
+        var nominalFmt = formatRupiah(item.nominal);
+        var terbilangTxt = terbilang(item.nominal);
+
+        var detailPeminjam = '<tr><td class="lbl">Nama</td><td class="sep">:</td><td><b>' + escHtml(item.nama || 'Nama Peminjam') + '</b></td></tr>';
+        if (item.mode === 'besar' || item.nik || item.alamat || item.noWa) {
+          if (item.nik) detailPeminjam += '<tr><td class="lbl">NIK</td><td class="sep">:</td><td>' + escHtml(item.nik) + '</td></tr>';
+          if (item.alamat) detailPeminjam += '<tr><td class="lbl">Alamat</td><td class="sep">:</td><td>' + escHtml(item.alamat) + '</td></tr>';
+          if (item.noWa) detailPeminjam += '<tr><td class="lbl">No. WA / Telp</td><td class="sep">:</td><td>' + escHtml(normalizeWa(item.noWa) || item.noWa) + '</td></tr>';
+        }
+
+        var pasalNo = 1;
+        var clausesHtml = '';
+        clausesHtml += '<tr><td class="num">' + (pasalNo++) + '.</td><td><b>Jumlah Pinjaman:</b> PIHAK PERTAMA telah menyerahkan uang tunai/transfer sebesar <b>Rp' + nominalFmt + '</b> (<i>' + escHtml(terbilangTxt) + '</i>) kepada PIHAK KEDUA pada tanggal ' + escHtml(tglPinjamIndo) + '.</td></tr>';
+        clausesHtml += '<tr><td class="num">' + (pasalNo++) + '.</td><td><b>Pengembalian:</b> PIHAK KEDUA berjanji dan sanggup mengembalikan seluruh pinjaman tersebut secara penuh paling lambat pada hari <b>' + escHtml(hariJT) + '</b>, tanggal <b>' + escHtml(tglJTIndo) + '</b>.</td></tr>';
+        if (String(item.agunan || '').trim() !== '') {
+          clausesHtml += '<tr><td class="num">' + (pasalNo++) + '.</td><td><b>Jaminan / Agunan:</b> Sebagai jaminan atas pinjaman ini, PIHAK KEDUA menyerahkan <b>' + escHtml(item.agunan) + '</b> kepada PIHAK PERTAMA, yang akan dikembalikan segera setelah seluruh pinjaman dinyatakan lunas.</td></tr>';
+        }
+        clausesHtml += '<tr><td class="num">' + (pasalNo++) + '.</td><td><b>Penyelesaian:</b> Apabila terjadi keterlambatan atau kendala pengembalian, kedua belah pihak sepakat menyelesaikannya secara musyawarah untuk mufakat. Apabila secara musyawarah tidak mencapai mufakat, maka kedua belah pihak sepakat menyelesaikannya sesuai dengan proses hukum yang berlaku dengan memilih domisili hukum tetap di <b>' + escHtml(state.courtName) + '</b>.</td></tr>';
+
+        var validSig1 = (typeof sig1 === 'string' && sig1.indexOf('data:image/') === 0) ? sig1 : '';
+        var validSig2 = (typeof sig2 === 'string' && sig2.indexOf('data:image/') === 0) ? sig2 : '';
+        var sig1Html = validSig1 ? '<img src="' + validSig1 + '" alt="TTD Pihak Pertama">' : '';
+        var sig2Html = validSig2 ? '<img src="' + validSig2 + '" alt="TTD Pihak Kedua">' : '';
+
+        return '' +
+          '<div class="a4-sheet">' +
+            '<div class="a4-title">SURAT PERJANJIAN PINJAM MEMINJAM UANG</div>' +
+            '<p>Pada hari <b>' + escHtml(hariPinjam) + '</b>, tanggal <b>' + escHtml(tglPinjamIndo) + '</b>, bertempat di <b>' + escHtml(state.defaultCity) + '</b>, yang bertanda tangan di bawah ini:</p>' +
+            '<div class="a4-party-title">1. PIHAK PERTAMA (Pemberi Pinjaman)</div>' +
+            '<table class="a4-info-tbl"><tr><td class="lbl">Nama</td><td class="sep">:</td><td><b>' + escHtml(lenderName) + '</b></td></tr></table>' +
+            '<div class="a4-party-title">2. PIHAK KEDUA (Peminjam)</div>' +
+            '<table class="a4-info-tbl">' + detailPeminjam + '</table>' +
+            '<p style="margin-top:0.65em;">Kedua belah pihak secara sadar dan tanpa paksaan sepakat mengadakan perjanjian pinjam meminjam uang dengan ketentuan sebagai berikut:</p>' +
+            '<table class="a4-clauses">' + clausesHtml + '</table>' +
+            '<p>Demikian surat perjanjian ini dibuat dengan sebenar-benarnya sebagai bukti kesepakatan bersama dan untuk dipergunakan sebagaimana mestinya.</p>' +
+            '<div class="a4-sig-block">' +
+              '<div class="a4-sig-date">' + escHtml(state.defaultCity) + ', ' + escHtml(tglPinjamIndo) + '</div>' +
+              '<table class="a4-sig-tbl">' +
+                '<tr>' +
+                  '<td><div>Pihak Pertama,</div><div class="a4-sig-img-wrap">' + sig1Html + '</div><div class="a4-sig-name">' + escHtml(lenderName) + '</div></td>' +
+                  '<td><div>Pihak Kedua,</div><div class="a4-sig-img-wrap">' + sig2Html + '</div><div class="a4-sig-name">' + escHtml(item.nama || 'Nama Peminjam') + '</div></td>' +
+                '</tr>' +
+              '</table>' +
+            '</div>' +
+          '</div>';
+      }
+
+      function populatePreviewSelect() {
+        var sel = $('prev-source-select');
+        var opts = ['<option value="draft">Draft Form Pinjaman Baru (Live + TTD)</option>'];
+        state.pinjaman.forEach(function (x) {
+          opts.push('<option value="' + escHtml(x.id) + '">' + escHtml(x.id + ' — ' + x.nama + ' (Rp' + formatRupiah(x.nominal) + ')') + '</option>');
+        });
+        sel.innerHTML = opts.join('');
+        if (state.previewSource === 'draft' || state.pinjaman.some(function (x) { return x.id === state.previewSource; })) {
+          sel.value = state.previewSource;
+        } else {
+          state.previewSource = state.pinjaman.length ? state.pinjaman[0].id : 'draft';
+          sel.value = state.previewSource;
+        }
+      }
+
+      function renderPreviewView() {
+        populatePreviewSelect();
+        var src = state.previewSource;
+        var noteEl = $('prev-note');
+        var html = '';
+
+        if (src === 'draft') {
+          var tglP = $('pnj-tgl-pinjam').value || state.today;
+          var tglJT = $('pnj-jatuh-tempo').value || addDaysStr(tglP, 7);
+          var draftItem = {
+            pihakPertama: state.formLender,
+            mode: state.formMode,
+            nama: $('pnj-nama').value.trim() || 'Nama Peminjam',
+            nik: parseDigits($('pnj-nik').value),
+            alamat: $('pnj-alamat').value.trim(),
+            noWa: $('pnj-wa').value.trim(),
+            tglPinjam: tglP,
+            jatuhTempo: tglJT,
+            nominal: Number(parseDigits($('pnj-nominal').value) || 0),
+            agunan: $('pnj-agunan').value.trim()
+          };
+          var s1 = sigPad1.exportDataUrl() || state.defaultSignatures[state.formLender] || '';
+          var s2 = sigPad2.exportDataUrl();
+          html = buildPreviewSheetHtml(draftItem, s1, s2);
+          noteEl.className = 'notice';
+          noteEl.textContent = 'Pratinjau langsung dari isi Form Pinjaman Baru. Saat disimpan, format PDF Telegram sama persis seperti di bawah.';
+          noteEl.classList.remove('hidden');
+        } else {
+          var found = state.pinjaman.find(function (x) { return x.id === src; });
+          if (!found) {
+            $('prev-sheet-host').innerHTML = '<div class="empty-state">Pilih data pinjaman untuk melihat preview surat.</div>';
+            $('print-area').innerHTML = '';
+            noteEl.classList.add('hidden');
+            return;
+          }
+          var lenderKey = String(found.pihakPertama || '').toLowerCase() === 'efendi' ? 'efendi' : 'raka';
+          var defSig1 = state.defaultSignatures[lenderKey] || '';
+          html = buildPreviewSheetHtml(found, defSig1, '');
+          noteEl.className = 'notice amber';
+          noteEl.textContent = 'Ini pratinjau template bersih (1 halaman, tanpa Nomor Arsip & tanpa footer) untuk ' + found.id + '. Khusus TTD peminjam pada transaksi yang sudah lewat tersimpan di file PDF Telegram (tidak disimpan di Google Sheets).';
+          noteEl.classList.remove('hidden');
+        }
+
+        $('prev-sheet-host').innerHTML = html;
+        $('print-area').innerHTML = html;
+      }
+
+      $('prev-source-select').addEventListener('change', function (e) {
+        state.previewSource = e.target.value;
+        renderPreviewView();
+      });
+
+      $('btn-prev-back').addEventListener('click', function () {
+        navigate(state.previewBackView || 'pinjaman');
+      });
+
+      $('btn-prev-print').addEventListener('click', function () {
+        window.print();
+      });
+
+      $('btn-preview-draft').addEventListener('click', function () {
+        state.previewBackView = 'tambah-pinjaman';
+        state.previewSource = 'draft';
+        navigate('preview-pdf');
+      });
+
       /* ===== NAVIGATION ===== */
       function toggleSidebar(open) {
         $('sidebar').classList.toggle('open', open);
@@ -1670,6 +1978,8 @@
             sigPad2.resize();
             syncLenderSigUi();
           });
+        } else if (view === 'preview-pdf') {
+          renderPreviewView();
         } else if (view === 'tambah-reimburse') {
           if (!$('rmb-tgl').value) $('rmb-tgl').value = state.today;
         } else if (view === 'pengingat') {
@@ -1684,7 +1994,12 @@
       }
 
       document.querySelectorAll('.nav-btn[data-view]').forEach(function (btn) {
-        btn.addEventListener('click', function () { navigate(btn.dataset.view); });
+        btn.addEventListener('click', function () {
+          if (btn.dataset.view === 'preview-pdf') {
+            state.previewBackView = state.currentView === 'preview-pdf' ? 'pinjaman' : state.currentView;
+          }
+          navigate(btn.dataset.view);
+        });
       });
 
       document.addEventListener('click', function (e) {
@@ -1728,9 +2043,7 @@
 
       /* ===== RENDERING ===== */
       function getDueBadge(item) {
-        if (item.status === 'Lunas') {
-          return { text: 'Lunas', cls: 'green', diff: 9999 };
-        }
+        if (item.status === 'Lunas') return { text: 'Lunas', cls: 'green', diff: 9999 };
         var diff = diffDaysUtc(item.jatuhTempo, state.today);
         if (diff === null) return { text: 'Belum Lunas', cls: 'dark', diff: 999 };
         if (diff < 0) return { text: 'Terlambat ' + Math.abs(diff) + ' hr', cls: 'red', diff: diff };
@@ -1768,6 +2081,7 @@
             '</div>' +
             '<div class="item-actions">' +
               '<button type="button" class="btn ' + lunasCls + ' btn-sm" data-act="toggle-lunas" data-id="' + escHtml(item.id) + '" data-next="' + (item.status === 'Lunas' ? '0' : '1') + '">' + lunasLabel + '</button>' +
+              '<button type="button" class="btn btn-outline btn-sm" data-act="preview-pnj" data-id="' + escHtml(item.id) + '">Preview</button>' +
               '<button type="button" class="btn btn-outline btn-sm" data-act="resend-pdf" data-id="' + escHtml(item.id) + '">Kirim Ulang PDF</button>' +
               (wa ? '<a class="btn btn-outline btn-sm" href="https://wa.me/' + escHtml(wa) + '" target="_blank" rel="noopener">WA</a>' : '') +
               '<button type="button" class="btn btn-danger btn-sm" style="margin-left:auto;" data-act="del-pnj" data-id="' + escHtml(item.id) + '">Hapus</button>' +
@@ -1921,6 +2235,7 @@
         renderDashboard();
         renderPinjamanList();
         renderReimburseList();
+        if (state.currentView === 'preview-pdf') renderPreviewView();
         if (state.currentView === 'pengingat') renderReminderQueue();
         if (state.currentView === 'pengaturan') renderSettings();
       }
@@ -1932,7 +2247,11 @@
         var act = btn.dataset.act;
         var id = btn.dataset.id;
 
-        if (act === 'toggle-lunas') {
+        if (act === 'preview-pnj') {
+          state.previewBackView = state.currentView === 'preview-pdf' ? 'pinjaman' : state.currentView;
+          state.previewSource = id;
+          navigate('preview-pdf');
+        } else if (act === 'toggle-lunas') {
           var lunas = btn.dataset.next === '1';
           setBtnBusy(btn, true, 'Menyimpan...');
           try {
@@ -1967,6 +2286,7 @@
           try {
             await api('deletePinjaman', { id: id });
             state.pinjaman = state.pinjaman.filter(function (x) { return x.id !== id; });
+            if (state.previewSource === id) state.previewSource = 'draft';
             renderAll();
             toast('Pinjaman ' + id + ' dihapus.', 'success');
           } catch (err) {
@@ -2446,6 +2766,7 @@
       });
 
       /* ===== BOOT ===== */
+      applyUiMode(state.uiMode, false);
       if (state.token) {
         $('login-screen').classList.add('hidden');
         $('app-shell').classList.remove('hidden');
